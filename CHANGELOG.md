@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Move, turn and resize the items in your hand by dragging them in game.
+- Separate settings for single items, types of items and your empty hand.
+- Offhand and third person settings.
+- Change your swing speed and size, and how much Haste affects it.
+- Tone down the item switching, eating and bow animations, and the arm sway in third person.
+- Punchy! support, including moving your arm.
+- Controller support in the editor.
+- Brings over your shield height from OverlayTweaks.

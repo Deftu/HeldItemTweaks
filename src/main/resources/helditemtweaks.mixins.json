@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "compatibilityLevel": "${java}",
+  "minVersion": "0.8",
+  "package": "dev.deftu.helditemtweaks.mixin",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

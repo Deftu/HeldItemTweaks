@@ -1,0 +1,17 @@
+mod.id = "helditemtweaks"
+mod.name = "Held Item Tweaks"
+mod.group = "dev.deftu"
+mod.version = "1.0.0"
+mod.description = "Move, turn and resize the item in your hand, for each item or type of item."
+
+deps.oneconfig = "1.12.1"
+
+publish.modrinth = "v4kgcGji"
+publish.curseforge = "1887718"
+
+["1.21.1"]
+mod.mc_compat = ">=1.21 <=1.21.1"
+mod.mc_releases = ["1.21", "1.21.1"]
+
+["26.4"]
+deps.minecraft = "26.4.1"

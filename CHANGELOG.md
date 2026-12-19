@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
 ### Added
 
 - Move, turn and resize the items in your hand by dragging them in game.
@@ -16,4 +18,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tone down the item switching, eating and bow animations, and the arm sway in third person.
 - Punchy! support, including moving your arm.
 - Controller support in the editor.
-- Brings over your shield height from OverlayTweaks.

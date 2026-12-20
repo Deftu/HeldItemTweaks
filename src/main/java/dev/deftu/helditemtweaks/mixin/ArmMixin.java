@@ -54,7 +54,7 @@ public class ArmMixin {
     /*@Unique
     private static final String helditemtweaks$ARM = "renderHand";
     @Unique
-    private static final String helditemtweaks$DRAW_ARM = "Lnet/minecraft/client/render/entity/PlayerRenderer;renderRightArm(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;)V";
+    private static final String helditemtweaks$DRAW_ARM = "Lnet/minecraft/client/render/entity/PlayerRenderer;renderRightArm(Lnet/minecraft/client/player/AbstractClientPlayer;)V";
     *///?}
 
     //? if >=26.3 || <1.9 {

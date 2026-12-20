@@ -17,8 +17,8 @@ import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigDestination
 import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPages
 
 object HeldItemTweaks : ClientModInitializer {
-    const val NAME = "@MOD_NAME@"
-    const val ID = "@MOD_ID@"
+    const val NAME = "Held Item Tweaks"
+    const val ID = "helditemtweaks"
     const val ICON = "/assets/helditemtweaks/helditemtweaks.svg"
 
     override fun onInitializeClient() {

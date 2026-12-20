@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `/helditemtweaks` not working.
+- The mod showing up as `@MOD_NAME@` in OneConfig.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

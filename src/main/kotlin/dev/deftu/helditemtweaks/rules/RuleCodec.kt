@@ -46,6 +46,8 @@ object RuleCodec {
         addProperty("thirdPersonEnabled", rule.thirdPersonEnabled)
         add("thirdPerson", encode(rule.thirdPerson))
         add("thirdPersonOffhand", encode(rule.thirdPersonOffhand))
+        addProperty("opacity", rule.opacity)
+        addProperty("opacityOffhand", rule.opacityOffhand)
         addProperty("swingSpeed", rule.swingSpeed)
         addProperty("swingSize", rule.swingSize)
         addProperty("hasteSwing", rule.hasteSwing)
@@ -66,6 +68,8 @@ object RuleCodec {
             thirdPersonEnabled = json.bool("thirdPersonEnabled") ?: fallback.thirdPersonEnabled,
             thirdPerson = json.obj("thirdPerson")?.let(::decodeTransform) ?: fallback.thirdPerson,
             thirdPersonOffhand = json.obj("thirdPersonOffhand")?.let(::decodeTransform) ?: fallback.thirdPersonOffhand,
+            opacity = json.float("opacity") ?: fallback.opacity,
+            opacityOffhand = json.float("opacityOffhand") ?: fallback.opacityOffhand,
             swingSpeed = json.float("swingSpeed") ?: fallback.swingSpeed,
             swingSize = json.float("swingSize") ?: fallback.swingSize,
             hasteSwing = json.float("hasteSwing") ?: fallback.hasteSwing,

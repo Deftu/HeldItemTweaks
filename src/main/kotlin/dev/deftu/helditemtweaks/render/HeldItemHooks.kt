@@ -10,7 +10,14 @@ import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.world.entity.HumanoidArm
 import org.joml.Vector3f
-//?}
+//?} else {
+/*import com.mojang.blaze3d.platform.GlStateManager
+*///?}
+//? if >=1.21.11 {
+import net.minecraft.client.renderer.SubmitNodeCollector
+//?} else if >=1.9 {
+/*import net.minecraft.client.renderer.MultiBufferSource
+*///?}
 
 object HeldItemHooks {
     //? if >=1.9 {
@@ -62,16 +69,34 @@ object HeldItemHooks {
         val pivotZ = ItemPose.ITEM_PIVOT_Z * ItemPose.PIXEL
         //? if >=1.9 {
         if (HandFrames.active) HandFrames.capture(pose, HandFrames.slot(false, offhand), pivotX, pivotY, pivotZ)
+        // Nothing can be drawn at this size, and the editor still gets its handles
+        if (rule.opacityStep(offhand) == 0) return pose.scale(0f, 0f, 0f)
         ItemPose.apply(pose, (if (offhand) rule.firstPersonOff else rule.firstPersonMain) ?: return, direction, pivotX, pivotY, pivotZ)
         //?} else {
         /*val transform = rule.firstPersonMain
-        if (transform == null && !HandFrames.active) return
+        if (transform == null && !HandFrames.active && rule.opacityStep(offhand) > 0) return
         ItemPose.enterFirstPerson()
         if (HandFrames.active) HandFrames.capture(HandFrames.slot(false, offhand), pivotX, pivotY, pivotZ)
         if (transform != null) ItemPose.apply(transform, direction, pivotX, pivotY, pivotZ)
         ItemPose.leaveFirstPerson()
+        // Nothing can be drawn at this size, and the editor still gets its handles
+        if (rule.opacityStep(offhand) == 0) GlStateManager.scalef(0f, 0f, 0f)
         *///?}
     }
+
+    @JvmStatic
+    //? if >=1.21.11 {
+    fun beginFade(collector: SubmitNodeCollector, stack: ItemStack?, offhand: Boolean) {
+        if (ActiveRules.enabled) FadedSubmits.begin(collector, ActiveRules.forStack(stack, offhand).opacityStep(offhand))
+    }
+    //?} else if >=1.9 {
+    /*fun beginFade(buffers: MultiBufferSource, stack: ItemStack?, offhand: Boolean): MultiBufferSource =
+        if (ActiveRules.enabled) FadedBuffers.begin(buffers, ActiveRules.forStack(stack, offhand).opacityStep(offhand)) else buffers
+    *///?} else {
+    /*fun beginFade(stack: ItemStack?) {
+        if (ActiveRules.enabled) FadedQuads.begin(ActiveRules.forStack(stack, false).opacityStep(false))
+    }
+    *///?}
 
     @JvmStatic
     //? if >=1.9 {

@@ -16,6 +16,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 //?} else
 /*import org.spongepowered.asm.mixin.Shadow;*/
+//? if >=1.21.11 {
+import dev.deftu.helditemtweaks.render.FadedSubmits;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+//?} else if >=1.9 {
+/*import dev.deftu.helditemtweaks.render.FadedBuffers;
+import net.minecraft.client.renderer.MultiBufferSource;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+*///?} else
+/*import dev.deftu.helditemtweaks.render.FadedQuads;*/
 //? if >=26.3 {
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 //?} else if >=1.9 {
@@ -84,6 +93,33 @@ public class FirstPersonItemMixin {
         HeldItemHooks.firstPerson(poseStack, stack, offhand);
         //?} else
         /*HeldItemHooks.firstPerson(stack);*/
+    }
+
+    //? if >=1.21.11 {
+    @Inject(method = helditemtweaks$ARM, at = @At(value = "INVOKE", target = helditemtweaks$DRAW_ITEM))
+    private void helditemtweaks$beginFade(CallbackInfo ci, @Local(argsOnly = true) InteractionHand hand, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) SubmitNodeCollector collector) {
+        HeldItemHooks.beginFade(collector, stack, hand == InteractionHand.OFF_HAND);
+    }
+    //?} else if >=1.9 {
+    /*@ModifyArg(method = helditemtweaks$ARM, at = @At(value = "INVOKE", target = helditemtweaks$DRAW_ITEM))
+    private MultiBufferSource helditemtweaks$beginFade(MultiBufferSource buffers, @Local(argsOnly = true) InteractionHand hand, @Local(argsOnly = true) ItemStack stack) {
+        return HeldItemHooks.beginFade(buffers, stack, hand == InteractionHand.OFF_HAND);
+    }
+    *///?} else {
+    /*@Inject(method = helditemtweaks$ARM, at = @At(value = "INVOKE", target = helditemtweaks$DRAW_ITEM))
+    private void helditemtweaks$beginFade(float tickDelta, CallbackInfo ci) {
+        HeldItemHooks.beginFade(this.itemInHand);
+    }
+    *///?}
+
+    @Inject(method = helditemtweaks$ARM, at = @At(value = "INVOKE", target = helditemtweaks$DRAW_ITEM, shift = At.Shift.AFTER))
+    private void helditemtweaks$endFade(CallbackInfo ci) {
+        //? if >=1.21.11 {
+        FadedSubmits.end();
+        //?} else if >=1.9 {
+        /*FadedBuffers.end();
+        *///?} else
+        /*FadedQuads.end();*/
     }
 
     //? if >=1.9 {

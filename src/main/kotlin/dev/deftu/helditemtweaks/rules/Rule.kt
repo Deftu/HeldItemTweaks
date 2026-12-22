@@ -10,6 +10,8 @@ data class Rule(
     val thirdPersonEnabled: Boolean = false,
     val thirdPerson: Transform = Transform.IDENTITY,
     val thirdPersonOffhand: Transform = Transform.IDENTITY,
+    val opacity: Float = 1f,
+    val opacityOffhand: Float = 1f,
     val swingSpeed: Float = 1f,
     val swingSize: Float = 1f,
     val hasteSwing: Float = 1f,
@@ -38,14 +40,7 @@ data class Rule(
         if (third && !arm && !rule.thirdPersonEnabled) {
             rule = rule.copy(thirdPersonEnabled = true, thirdPerson = Transform.IDENTITY, thirdPersonOffhand = Transform.IDENTITY)
         }
-        if (offhand && !rule.splitOffhand) {
-            rule = rule.copy(
-                splitOffhand = true,
-                firstPersonOffhand = rule.firstPerson,
-                armOffhand = rule.arm,
-                thirdPersonOffhand = rule.thirdPerson,
-            )
-        }
+        if (offhand) rule = rule.withOwnOffhand()
         return when {
             arm && offhand -> rule.copy(armOffhand = next)
             arm -> rule.copy(arm = next)
@@ -56,18 +51,29 @@ data class Rule(
         }
     }
 
+    fun opacity(offhand: Boolean): Float = if (offhand && splitOffhand) opacityOffhand else opacity
+
+    fun withOpacity(offhand: Boolean, next: Float): Rule =
+        if (offhand) withOwnOffhand().copy(opacityOffhand = next) else copy(opacity = next)
+
+    private fun withOwnOffhand(): Rule =
+        if (splitOffhand) this
+        else copy(splitOffhand = true, firstPersonOffhand = firstPerson, armOffhand = arm, thirdPersonOffhand = thirdPerson, opacityOffhand = opacity)
+
     fun withThirdPersonOf(source: Rule): Rule {
         val main = source.thirdPerson(false)
         val off = source.thirdPerson(true)
         val filled = copy(thirdPersonEnabled = true, thirdPerson = main, thirdPersonOffhand = off)
         if (splitOffhand || main == off) return filled
-        return filled.copy(splitOffhand = true, firstPersonOffhand = firstPerson, armOffhand = arm)
+        return filled.copy(splitOffhand = true, firstPersonOffhand = firstPerson, armOffhand = arm, opacityOffhand = opacity)
     }
 
     companion object {
         @JvmField
         val DEFAULT = Rule()
 
+        // Each step gets its own render types, so keep this low
+        const val OPACITY_STEPS = 20
         const val MIN_SWING_SPEED = 0.25f
         const val MAX_SWING_SPEED = 3f
         const val MAX_SWING_SIZE = 2f

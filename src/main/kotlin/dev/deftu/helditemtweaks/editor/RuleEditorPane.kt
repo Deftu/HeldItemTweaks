@@ -129,6 +129,15 @@ fun RuleEditorPane(
             }
 
             key(target) {
+                if (!third && !emptyHand && !arm) {
+                    EditorSection(Platform.translate("section.look")) {
+                        key(editingOffhand) {
+                            AxisRow(Platform.translate("value.opacity"), rule.opacity(editingOffhand) * 100f, 100f, 0f..100f, 5f, 0, "%", {
+                                onChange(rule.withOpacity(editingOffhand, (it / 100f * Rule.OPACITY_STEPS).roundToInt() / Rule.OPACITY_STEPS.toFloat()))
+                            })
+                        }
+                    }
+                }
                 EditorSection(Platform.translate("section.animation")) {
                     AxisRow(Platform.translate("value.swing_speed"), rule.swingSpeed, 1f, Rule.MIN_SWING_SPEED..Rule.MAX_SWING_SPEED, 0.05f, 2, "x", {
                         onChange(rule.copy(swingSpeed = it))

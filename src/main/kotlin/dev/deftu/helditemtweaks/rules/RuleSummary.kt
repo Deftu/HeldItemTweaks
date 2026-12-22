@@ -11,6 +11,8 @@ object RuleSummary {
         if (!rule.enabled) return Platform.translate("summary.off")
         val parts = ArrayList<String>()
         describe(rule.firstPerson, parts)
+        if (rule.opacity < EPSILON) parts += Platform.translate("summary.hidden")
+        else if (changed(rule.opacity, 1f)) parts += Platform.translate("summary.opacity", (rule.opacity * 100f).roundToInt())
         if (!rule.arm.isIdentity || (rule.splitOffhand && !rule.armOffhand.isIdentity)) parts += Platform.translate("summary.arm")
         if (rule.splitOffhand) parts += Platform.translate("summary.own_offhand")
         if (rule.changesThirdPerson) parts += Platform.translate("summary.third_person")

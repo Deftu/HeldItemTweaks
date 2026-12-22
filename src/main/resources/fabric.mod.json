@@ -23,6 +23,7 @@
             }
         ]
     },
+    "accessWidener": "helditemtweaks.ct",
     "mixins": [
         "helditemtweaks.mixins.json"
     ],

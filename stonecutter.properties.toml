@@ -8,6 +8,7 @@ deps.oneconfig = "1.12.1"
 
 publish.modrinth = "v4kgcGji"
 publish.curseforge = "1887718"
+publish.github = "Deftu/HeldItemTweaks"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"

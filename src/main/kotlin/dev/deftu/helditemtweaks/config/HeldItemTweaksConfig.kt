@@ -10,6 +10,8 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Visualizer
+import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
+import java.net.URI
 import java.util.function.Predicate
 
 object HeldItemTweaksConfig : KtConfig("helditemtweaks.json", HeldItemTweaks.NAME, Category.VISUALS, HeldItemTweaks.ICON) {
@@ -20,6 +22,7 @@ object HeldItemTweaksConfig : KtConfig("helditemtweaks.json", HeldItemTweaks.NAM
     private const val DRAGGING = "helditemtweaks.config.handles.dragging"
     private const val SNAPPING = "helditemtweaks.config.handles.snapping"
     private const val SHORTCUTS = "helditemtweaks.config.handles.shortcuts"
+    private const val SUPPORT = "helditemtweaks.config.category.support"
 
     var enabled by masterToggle(true)
 
@@ -172,6 +175,46 @@ object HeldItemTweaksConfig : KtConfig("helditemtweaks.json", HeldItemTweaks.NAM
         name = "helditemtweaks.config.scroll_nudge.title", def = true, description = "helditemtweaks.config.scroll_nudge.description",
         category = HANDLES, subcategory = SHORTCUTS,
     )
+
+    val openDiscord by button(
+        name = "helditemtweaks.config.discord.title",
+        text = "helditemtweaks.config.discord.button",
+        description = "helditemtweaks.config.discord.description",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+
+    val reportBug by button(
+        name = "helditemtweaks.config.issues.title",
+        text = "helditemtweaks.config.issues.button",
+        description = "helditemtweaks.config.issues.description",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://github.com/Deftu/HeldItemTweaks/issues")) }
+
+    val copyDebugInfo by button(
+        name = "helditemtweaks.config.debug_info.title",
+        text = "helditemtweaks.config.debug_info.button",
+        description = "helditemtweaks.config.debug_info.description",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DebugInfo.copy() }
+
+    val openKofi by button(
+        name = "helditemtweaks.config.kofi.title",
+        text = "helditemtweaks.config.kofi.button",
+        description = "helditemtweaks.config.kofi.description",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/kofi")) }
+
+    val moreMods by button(
+        name = "helditemtweaks.config.more_mods.title",
+        text = "helditemtweaks.config.more_mods.button",
+        description = "helditemtweaks.config.more_mods.description",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/modrinth")) }
 
     init {
         // KtConfig.addCallback passes the old value, so listen on the property itself

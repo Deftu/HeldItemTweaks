@@ -1,7 +1,7 @@
 mod.id = "helditemtweaks"
 mod.name = "Held Item Tweaks"
 mod.group = "dev.deftu"
-mod.version = "1.0.1"
+mod.version = "1.1.0"
 mod.description = "Move, turn and resize the item in your hand, for each item or type of item."
 
 deps.oneconfig = "1.12.1"

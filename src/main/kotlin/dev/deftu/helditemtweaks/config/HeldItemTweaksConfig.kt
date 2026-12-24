@@ -182,7 +182,7 @@ object HeldItemTweaksConfig : KtConfig("helditemtweaks.json", HeldItemTweaks.NAM
         description = "helditemtweaks.config.discord.description",
         category = SUPPORT,
         subcategory = SUPPORT,
-    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+    ) { DesktopHelper.browse(URI("https://discord.gg/ubpYRpUknB")) }
 
     val reportBug by button(
         name = "helditemtweaks.config.issues.title",

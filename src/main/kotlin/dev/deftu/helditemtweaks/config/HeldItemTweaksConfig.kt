@@ -218,9 +218,9 @@ object HeldItemTweaksConfig : KtConfig("helditemtweaks.json", HeldItemTweaks.NAM
 
     init {
         // KtConfig.addCallback passes the old value, so listen on the property itself
-        ::enabled.property.addCallback(Predicate { ActiveRules.enabled = it ?: true; false })
-        ::thirdPersonEveryone.property.addCallback(Predicate { ActiveRules.thirdPersonEveryone = it ?: false; false })
-        ::rules.property.addCallback(Predicate { ActiveRules.publish(RuleCodec.decode(it ?: "")); false })
+        ::enabled.property.addCallback(Predicate { ActiveRules.enabled = it; false })
+        ::thirdPersonEveryone.property.addCallback(Predicate { ActiveRules.thirdPersonEveryone = it; false })
+        ::rules.property.addCallback(Predicate { ActiveRules.publish(RuleCodec.decode(it)); false })
     }
 
     // Skips the colours, because the editor doesn't show them

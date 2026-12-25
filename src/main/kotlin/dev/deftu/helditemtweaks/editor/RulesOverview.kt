@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalDesignUiApi::class)
+@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalDesignUiApi::class)
 
 package dev.deftu.helditemtweaks.editor
 
@@ -31,8 +31,9 @@ import org.polyfrost.design.ui.components.TextButton
 import org.polyfrost.design.ui.components.themedSurface
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.oneconfig.api.config.v1.Property
-import org.polyfrost.oneconfig.internal.ui.components.item.ItemIcon
-import org.polyfrost.oneconfig.internal.ui.components.item.rememberItemCatalog
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.polyfrost.oneconfig.api.ui.v1.catalog.ItemIcon
+import org.polyfrost.oneconfig.api.ui.v1.catalog.rememberItemCatalog
 
 @Composable
 fun RulesOverview(prop: Property<*>, modifier: Modifier = Modifier) {

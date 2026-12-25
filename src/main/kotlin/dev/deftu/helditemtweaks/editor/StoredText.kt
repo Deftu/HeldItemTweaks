@@ -19,7 +19,7 @@ class StoredText<T>(
 
     private var written = read()
 
-    private fun read(): String = prop.getAs<String>() ?: ""
+    private fun read(): String = prop.getAs<String?>() ?: ""
 
     fun commit(next: T) {
         value = next

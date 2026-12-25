@@ -4,7 +4,7 @@ mod.group = "dev.deftu"
 mod.version = "1.1.1"
 mod.description = "Move, turn and resize the item in your hand, for each item or type of item."
 
-deps.oneconfig = "1.12.1"
+deps.oneconfig = "1.13.0"
 
 publish.modrinth = "v4kgcGji"
 publish.curseforge = "1887718"
